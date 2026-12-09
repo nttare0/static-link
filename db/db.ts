@@ -1,17 +1,9 @@
 import Dexie, { type Table } from 'dexie';
 import type { Bundle } from '../types';
 
-// FIX: The original class-based approach for Dexie was causing TypeScript errors where
-// methods like `version()` and `transaction()` were not found on the database instance.
-// Refactoring to directly instantiate Dexie and cast the type is a more robust pattern
-// that correctly resolves the types and fixes the errors across the application.
-/**
- * Defines the database structure by directly instantiating Dexie and casting its type.
- * This pattern ensures that all of Dexie's methods are correctly typed and available,
- * providing a stable and type-safe database instance.
- */
+// Keep the original database name and schema so existing bundles remain available.
 export const db = new Dexie('StaticLinkDB') as Dexie & {
-  // 'bundles' is a table in the database. Dexie-react-hooks will use this for live queries.
+  // Svelte subscribes to Dexie live queries over this table.
   bundles: Table<Bundle, string>; 
 };
 
