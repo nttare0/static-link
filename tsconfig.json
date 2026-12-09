@@ -11,13 +11,15 @@
     ],
     "skipLibCheck": true,
     "types": [
-      "node"
+      "node",
+      "svelte",
+      "vite/client"
     ],
     "moduleResolution": "bundler",
     "isolatedModules": true,
     "moduleDetection": "force",
     "allowJs": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "paths": {
       "@/*": [
         "./*"

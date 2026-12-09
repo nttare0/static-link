@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Markdown content is sanitized before rendering. */
+.note-content p { margin: .5em 0; }
+.note-content ul, .note-content ol { margin: .5em 0; padding-left: 1.5em; }
+.note-content ul { list-style: disc; }
+.note-content ol { list-style: decimal; }
+.note-content a { color: hsl(var(--primary)); text-decoration: underline; }
+.note-content pre { overflow-x: auto; padding: .75rem; background: hsl(var(--muted)); border-radius: .375rem; }

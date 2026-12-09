@@ -3,7 +3,8 @@
 import JSZip from 'jszip';
 import type { Bundle, FileItem, AudioItem, DrawingItem, LinkItem, NoteItem, ChecklistItem, ContactItem, LocationItem, EmailItem, CodeSnippetItem } from '../types';
 import { ItemType } from '../types';
-import showdown from 'showdown';
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
 import { videoSource, webUrl } from '../utils/media';
 
 export const calculateChecksum = async (file: File): Promise<string> => {
@@ -114,7 +115,7 @@ export const totalBundleSize = (bundle: Bundle) => {
 
 
 export const exportBundleAsHtml = (bundle: Bundle): Blob => {
-  const markdownConverter = new showdown.Converter({ sanitize: true });
+
   
   const escapeHtml = (unsafe: string) => 
     unsafe
@@ -147,7 +148,7 @@ export const exportBundleAsHtml = (bundle: Bundle): Blob => {
       }
       case ItemType.NOTE:
         const note = item as NoteItem;
-        contentHtml = `<div class="note-content">${markdownConverter.makeHtml(note.text)}</div>`;
+        contentHtml = `<div class="note-content">${DOMPurify.sanitize(marked.parse(note.text, { async: false }))}</div>`;
         break;
       case ItemType.FILE:
         const file = item as FileItem;

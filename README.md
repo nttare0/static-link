@@ -11,6 +11,17 @@ Open a bundle and choose **Image Link** to preview an image hosted online, or **
 
 To save a copy of an image in a bundle, drag an image file into the image drop area or click that area and paste an image (Ctrl+V or ⌘+V). Saved image files are included in package exports and can be viewed offline. Pasting or dropping an image address instead saves a link, not a copy.
 
+## Run locally
+
+LinkNest uses Svelte 5 and Vite for its interface, with TypeScript for shared data and storage services. Node.js 22.12 or newer is required.
+
+```bash
+npm ci
+npm run dev
+```
+
+Run `npm run check` for Svelte/TypeScript diagnostics, `npm test` for unit and UI tests, and `npm run build` for a production build. Existing bundles remain in the same IndexedDB database, and `.slpkg` and backup formats are unchanged. After opening the production app online once, its app shell is cached for offline use; external image links and videos still require internet.
+
 ✨ Features
 
 📦 Bundle anything: links, notes, pics
